@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars. Never add passwords or keys to this file.
+region         = "ap-southeast-3"
+create_network = false
+create_ecs     = false
+create_rds     = false
+create_dcs     = false
+# Only fill if instructor approves each optional service.
+ecs_az         = ""
+ecs_image_id   = ""
+ecs_flavor_id  = ""
+rds_flavor     = ""
+rds_azs        = []
+dcs_azs        = []
+web_private_ip = ""

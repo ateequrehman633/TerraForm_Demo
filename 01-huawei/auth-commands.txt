@@ -1,0 +1,14 @@
+# Paste these lines into the same PowerShell window where you run Terraform.
+# Use ONLY authorized sandbox programmatic credentials. Never use personal keys.
+Get-ChildItem Env: | Where-Object { $_.Name -like 'HW_*' -or $_.Name -like 'TF_VAR_*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" }
+$env:HW_ACCESS_KEY = Read-Host 'Sandbox Access Key'
+$env:HW_SECRET_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'Sandbox Secret Key' -AsSecureString)).Password
+# For temporary AK/SK only; press Enter if permanent lab-issued keys.
+$token = Read-Host 'Sandbox security token (Enter if not supplied)' -AsSecureString
+$env:TF_VAR_security_token = [System.Net.NetworkCredential]::new('', $token).Password
+Remove-Variable token
+# If sandbox specifies a non-default project name, set it explicitly:
+# $env:HW_PROJECT_NAME = Read-Host 'Exact sandbox project name'
+# Optional passwords, only when the corresponding service is authorized:
+# $env:TF_VAR_ecs_password = [System.Net.NetworkCredential]::new('', (Read-Host 'ECS password' -AsSecureString)).Password
+# $env:TF_VAR_rds_password = [System.Net.NetworkCredential]::new('', (Read-Host 'RDS password' -AsSecureString)).Password
